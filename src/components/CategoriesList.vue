@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useCategoriesStore } from "@/store/categories.store";
 import { onMounted } from "vue";
+import ButtonIcon from "./ButtonIcon.vue";
+import PlusIcon from "@/icons/PlusIcon.vue";
 
 const store = useCategoriesStore();
 
@@ -19,6 +21,9 @@ onMounted(() => {
       <RouterLink active-class="active-link" :to="`/main/${category.alias}`"
         >{{ category.name }}
       </RouterLink>
+    </li>
+    <li class="list-item">
+      <ButtonIcon @click="store.createCategory"><PlusIcon /></ButtonIcon>
     </li>
   </ul>
 </template>

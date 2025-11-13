@@ -3,7 +3,11 @@ import axios from "axios";
 export const API_ROUTES = {
   profile: "profile",
   categories: "categories",
-  bookmarks: (id: number) => `categories/${id}/bookmarks`,
+  bookmarks: {
+    get: (id: number) => `categories/${id}/bookmarks`,
+    gelete: (id: number) => `bookmarks/${id}`,
+    add: "bookmarks",
+  },
 };
 
 export const http = axios.create({

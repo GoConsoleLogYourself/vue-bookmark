@@ -26,6 +26,25 @@ export const useCategoriesStore = defineStore("categories", () => {
       console.log(error);
     }
   };
+  const updateCategory = async (name: string, alias: string, id: number) => {
+    try {
+      await http.put<Categories>(API_ROUTES.categories + "/" + id, {
+        name,
+        alias,
+      });
+    } catch (error) {
+      console.log(error);
+    }
+    fetchCategories();
+  };
+  const deleteCategory = async (id: number) => {
+    try {
+      await http.delete<Categories>(API_ROUTES.categories + "/" + id);
+    } catch (error) {
+      console.log(error);
+    }
+    fetchCategories();
+  };
   const getCategoryByAlias = (
     alias: string | string[] | undefined,
   ): Categories | undefined => {
@@ -33,5 +52,12 @@ export const useCategoriesStore = defineStore("categories", () => {
       return categories.value?.find(c => c.alias == alias);
     }
   };
-  return { categories, fetchCategories, createCategory, getCategoryByAlias };
+  return {
+    categories,
+    fetchCategories,
+    createCategory,
+    getCategoryByAlias,
+    updateCategory,
+    deleteCategory,
+  };
 });

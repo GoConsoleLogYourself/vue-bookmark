@@ -1,10 +1,6 @@
 <script setup lang="ts">
-import ButtonIcon from "@/components/ButtonIcon.vue";
 import CategoriesList from "@/components/CategoriesList.vue";
 import UserProfile from "@/components/UserProfile.vue";
-import PlusIcon from "@/icons/PlusIcon.vue";
-import { useCategoriesStore } from "@/store/categories.store";
-const store = useCategoriesStore();
 </script>
 
 <template>
@@ -12,7 +8,6 @@ const store = useCategoriesStore();
     <nav class="nav">
       <UserProfile />
       <CategoriesList />
-      <ButtonIcon @click="store.createCategory"><PlusIcon /></ButtonIcon>
     </nav>
     <section>
       <RouterView />
@@ -30,5 +25,8 @@ const store = useCategoriesStore();
 }
 .nav {
   min-width: 320px;
+}
+section {
+  width: 100%;
 }
 </style>

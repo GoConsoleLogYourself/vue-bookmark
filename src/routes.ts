@@ -8,15 +8,16 @@ export const router = createRouter({
     },
     {
       path: "/main",
-      name: "main",
+
       component: () => import("./views/MainView.vue"),
       children: [
         {
           path: "",
+          name: "main",
           component: () => import("./views/IndexView.vue"),
         },
         {
-          path: ":alias(.*)*",
+          path: ":alias",
           component: () => import("./views/CategoryView.vue"),
         },
       ],
